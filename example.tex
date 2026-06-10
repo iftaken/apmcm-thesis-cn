@@ -1,11 +1,11 @@
-% \documentclass{cumcmthesis}
-\documentclass[withoutpreface,bwprint]{cumcmthesis} %去掉封面与编号页，电子版提交的时候使用。
+% \documentclass{main}
+\documentclass[withoutpreface,bwprint]{main} %去掉封面与编号页，电子版提交的时候使用。
 
 
 \usepackage[framemethod=TikZ]{mdframed}
 \usepackage{url}   % 网页链接
 \usepackage{subcaption} % 子标题
-\title{华中杯数学建模竞赛编写的 \LaTeX{} 模板}
+\title{APMCM亚太地区大学生数学建模竞赛 \LaTeX{} 模板}
 % \tihao{A}
 % \baominghao{xxxx}
 % \schoolname{XX大学}
@@ -21,13 +21,11 @@
 
  \maketitle
  \begin{abstract}
-cumcmthesis 是为华中杯数学建模竞赛编写的\LaTeX{}模板, 旨在让大家专注于 论文的内容写作, 而不用花费过多精力在格式的定制和调整上. 本手册是相应的参考, 其 中提供了一些环境和命令可以让模板的使用更为方便. 同时需要注意, 使用者需要有一 定的 \LaTeX{} 的使用经验, 至少要会使用常用宏包的一些功能, 比如参考文献，数学公式，图片使用，列表环境等等. 例子文件参看 \texttt{example.tex}.
+本模板是为APMCM亚太地区大学生数学建模竞赛编写的\LaTeX{}模板, 旨在让大家专注于论文的内容写作, 而不用花费过多精力在格式的定制和调整上. 本手册是相应的参考, 其中提供了一些环境和命令可以让模板的使用更为方便. 同时需要注意, 使用者需要有一定的 \LaTeX{} 的使用经验, 至少要会使用常用宏包的一些功能, 比如参考文献，数学公式，图片使用，列表环境等等. 例子文件参看 \texttt{example.tex}.
 
 
 
-\uwave{关注我们的微信公众号}：
 
-\centerline{\includegraphics[width=6cm]{gongzhonghao2}}
 
 \keywords{\TeX{}\quad  图片\quad   表格\quad  公式}
 \end{abstract}
@@ -51,8 +49,8 @@ cumcmthesis 是为华中杯数学建模竞赛编写的\LaTeX{}模板, 旨在让�
 使用该模板前，请阅读模板的使用说明文档。下面给出模板使用的大概样式。
 
 \begin{tcode}
-    \documentclass{cumcmthesis}
-    %\documentclass[withoutpreface,bwprint]{cumcmthesis} %去掉封面与编号页
+    \documentclass{main}
+    %\documentclass[withoutpreface,bwprint]{main} %去掉封面与编号页
 
     \title{论文题目}
     \tihao{A}            % 题号
@@ -100,7 +98,7 @@ cumcmthesis 是为华中杯数学建模竞赛编写的\LaTeX{}模板, 旨在让�
 \section{符号说明}
 根据要求，电子版论文提交时需去掉封面和编号页。可以加上 \verb|withoutpreface|  选项来实现，即：
 \begin{tcode}
-    \documentclass[withoutpreface]{cumcmthesis}
+    \documentclass[withoutpreface]{main}
 \end{tcode}
 这样就能实现了。打印的时候有超链接的地方不需要彩色，可以加上 \verb|bwprint| 选项。
 
@@ -386,7 +384,7 @@ f(x) =
     \newblock \LaTeX {}入门\allowbreak[J].
     \newblock 电子工业出版社, 北京, 2013.
     \bibitem[2]{mathematical-modeling}
-    华中杯数学建模竞赛论文格式规范 (2020 年 8 月 25 日修改).
+    APMCM亚太地区大学生数学建模竞赛论文格式规范.
 \end{thebibliography}
 
 \newpage

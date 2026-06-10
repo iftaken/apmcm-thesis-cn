@@ -1,10 +1,10 @@
 % ============================================================
-% 华中杯数学建模竞赛 LaTeX 文档类模板
+% APMCM亚太地区大学生数学建模竞赛 LaTeX 文档类模板
 % ============================================================
 % 基于 cumcmthesis 改造，适配 chapters/ 目录管理结构
 % ============================================================
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
-\ProvidesClass{main}[2026/03/26 v1.0 华中杯数学建模竞赛模板]
+\ProvidesClass{main}[2026/03/26 v1.0 APMCM亚太地区大学生数学建模竞赛模板]
 
 %% ------------------------------------------------------------
 %% 选项处理
@@ -251,7 +251,7 @@
     \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@}
 
 %% ------------------------------------------------------------
-%% 章节标题格式（华中杯样式）
+%% 章节标题格式（APMCM样式）
 %% ------------------------------------------------------------
 \setcounter{secnumdepth}{3}
 \def\@seccntformat#1{\csname the#1\endcsname\ }
@@ -294,19 +294,21 @@
     \if@twocolumn
         \section*{\abstractname}%
     \else
-        \begin{center}%
-        {\zihao{4}\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
-        \end{center}%
+        \vspace{8pt}
+        {\linespread{1}\selectfont\centering\zihao{4}\heiti\bfseries \abstractname\par}%
+        \vspace{4pt}
         \quotation
     \fi}
-    {\if@twocolumn\else\endquotation\newpage\null\fi}
+    {\if@twocolumn\else\endquotation\newpage\fi}
 
 \renewenvironment{quotation}
     {\list{}{\listparindent 2em%
         \itemindent \listparindent
         \rightmargin\z@
         \leftmargin\z@
-        \parsep \z@ \@plus\p@}%
+        \parsep \z@ \@plus\p@
+        \topsep \z@
+        \partopsep \z@}%
     \item\relax}
     {\endlist}
 
@@ -346,10 +348,10 @@
 %% 承诺书常量
 %% ------------------------------------------------------------
 \newcommand*\mcm@commit@string@headname{赛区评阅编号（由赛区组委会填写）：}
-\newcommand*\mcm@commit@string@titlea{\the\year 华中杯数学建模竞赛}
+\newcommand*\mcm@commit@string@titlea{2026年第十六届APMCM亚太地区大学生数学建模竞赛}
 \newcommand*\mcm@commit@string@titleb{承\hspace{1em}诺\hspace{1em}书}
 \newcommand\mcm@commit@string@contents{\quotation
-我们仔细阅读了《华中杯数学建模竞赛章程》和《华中杯数学建模竞赛参赛规则》。
+我们仔细阅读了《APMCM亚太地区大学生数学建模竞赛章程》和《APMCM亚太地区大学生数学建模竞赛参赛规则》。
 
 我们完全清楚，在竞赛开始后参赛队员不能以任何方式与队外的任何人交流、讨论与赛题有关的问题。
 
@@ -379,7 +381,7 @@
 \newcommand*\mcm@numberpage@string@headnameb{（由赛区填写）}
 \newcommand*\mcm@numberpage@string@allcountrynum{全国评阅编号：}
 \newcommand*\mcm@numberpage@string@allcountrynumb{（全国组委会填写）}
-\newcommand*\mcm@numberpage@string@titlea{\the\year 华中杯数学建模竞赛}
+\newcommand*\mcm@numberpage@string@titlea{2026年第十六届APMCM亚太地区大学生数学建模竞赛}
 \newcommand*\mcm@numberpage@string@titleb{编\hspace{.5em}号\hspace{.5em}专\hspace{.5em}用\hspace{.5em}页}
 \newcommand*\mcm@numberpage@string@appraiselog{赛区评阅记录（可供赛区评阅时使用）：}
 \newcommand\mcm@numberpage@string@reviewer{\shortstack{评\\ 阅\\ 人}}
@@ -413,8 +415,8 @@
 }
 
 \def\@maketitle{%
-    \newpage
     \if@mcm@preface
+    \newpage
     \null
     \vskip2ex
     \thispagestyle{empty}
@@ -452,6 +454,26 @@
     \vfill
     \null
     \else
+    \thispagestyle{empty}
+    \null
+    \vspace*{0pt}
+    {\zihao{-4}
+    \setlength{\tabcolsep}{0pt}
+    \centering
+    \begin{tabular}{|>{\centering\arraybackslash}p{3.03cm}|>{\centering\arraybackslash}p{10.11cm}|>{\centering\arraybackslash}p{2.76cm}|}
+    \hline
+    \parbox[c][0.58cm][c]{3.03cm}{\centering 选题} &
+    \multirow{2}{*}{\parbox[c][2.22cm][c]{10.11cm}{\centering \bfseries 2026年第十六届APMCM\\[0.2em]亚太地区大学生数学建模竞赛（中文赛项）}} &
+    \parbox[c][0.58cm][c]{2.76cm}{\centering 参赛编号} \\
+    \cline{1-1}\cline{3-3}
+    \parbox[c][1.64cm][c]{3.03cm}{\centering \zihao{-5}\textrm{\mcm@tokens@tihao}} &  &
+    \parbox[c][1.64cm][c]{2.76cm}{\centering apmcm******} \\
+    \hline
+    \end{tabular}
+    \par}
+    \vspace{8pt}
+    {\linespread{1}\selectfont\centering\zihao{-3}\heiti\bfseries \@title\par}
+    \vspace{8pt}
     \fi
     \makeothertitle
 }
@@ -509,12 +531,11 @@
     \newpage
     \null
     \setcounter{page}{1}
-    {\centering \zihao{3}\bfseries \@title\par}
+    {\centering \zihao{-3}\heiti\bfseries \@title\par}
     \vskip1ex
     \else
     \setcounter{page}{1}
-    {\centering \zihao{3}\bfseries \@title\par}
-    \vskip1ex
+    % 标题已在 \@maketitle 中输出
     \fi
 }
 
